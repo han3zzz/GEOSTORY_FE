@@ -1,5 +1,3 @@
-
-
 // ── Buffer polyfill ───────────────────────────────────────────────────────────
 import { Buffer } from "buffer";
 (window as any).Buffer = Buffer;
@@ -848,7 +846,7 @@ function showPopup(story: any): void {
   const tags  = (story.tags || []).map((t: string) => `<span class="pop-tag">${esc(t)}</span>`).join("");
   const liked = !!S.walletAddr && story.likedBy.has(S.walletAddr.toLowerCase());
   const chainBadge = story.fromChain
-    ? `<div class="pop-chain-badge">⛓ ON-CHAIN · SHELBYNET</div>` : "";
+    ? `<div class="pop-chain-badge">⛓ STORED ON SHELBY BETA</div>` : "";
   const cmtCount = Array.isArray(story.commentList) ? story.commentList.length : (story.comments || 0);
 
   L.popup({ maxWidth: 300, className: "" })
@@ -1746,7 +1744,7 @@ function renderWalletOptions(): void {
     const sep = document.createElement("div");
     sep.className      = "wallet-section-title";
     sep.style.marginTop = "12px";
-    sep.textContent    = "SHELBYNET";
+    sep.textContent    = "SHELBY BETA";
     container.appendChild(sep);
     container.appendChild(demoOpt as Node);
   }
